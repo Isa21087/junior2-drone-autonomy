@@ -1,85 +1,113 @@
-# Proyecto de dron autónomo — RAS Junior 2
 
-Proyecto de Isabela y Felipe con PX4, ROS 2 Jazzy y Gazebo Harmonic.
+<p align="right">
+  <b>English</b> | <a href="./README.es.md">Español</a>
+</p>
 
-## Objetivo inmediato
+# 🚁 Drone Autonomy Project — RAS Junior 2
 
-Aplicar al X500 el flujo presentado en clase:
+![Status](https://img.shields.io/badge/Status-Development_paused-fab387?style=flat-square)
+![ROS2](https://img.shields.io/badge/ROS_2-Jazzy-cba6f7?style=flat-square)
+![PX4](https://img.shields.io/badge/PX4-SITL-89b4fa?style=flat-square)
+![Gazebo](https://img.shields.io/badge/Gazebo-Harmonic-a6e3a1?style=flat-square)
 
-Descripción → TF/RViz → Gazebo → sensores → bridge → ROS 2.
+A collaborative extracurricular robotics project developed by Isabella and Felipe as part of Junior 2 at the IEEE Robotics and Automation Society (RAS).
 
-El alcance se basa en el objetivo y checklist de la presentación
-Clase_ROS2_Gazebo_CAD_a_Bridge. La misión autónoma de la propuesta
-aprobada corresponde a etapas posteriores.
+## Project Status
 
-## Estado comprobado
+Development is currently paused. This repository preserves the configurations, documentation and experimental evidence obtained during the simulation and sensor integration stages.
 
-- PX4 SITL inicia el X500 en Gazebo.
-- LiDAR, cámara e IMU publican datos.
-- ROS 2 recibe `/scan`, `/camera/image_raw`, `/camera/camera_info` y `/imu`.
-- Los bridges tienen configuración YAML y launch guardados.
-- Cámara: 1280 × 960; frecuencia observada aproximada de 18.6 Hz.
-- IMU: frecuencia observada aproximada de 233.8 Hz.
-- LiDAR: frecuencia observada aproximada de 30.3 Hz.
+The complete autonomous mission was not implemented.
 
-Las pruebas utilizan dos variantes separadas: `x500_mono_cam` y
-`x500_lidar_2d`. Todavía no existe un modelo combinado propio.
+## 🎯 Initial Objective
 
-Pendientes: URDF/Xacro, TF/RViz, mundo guardado y launch general.
-La comunicación de sensores mediante ros_gz_bridge no demuestra
-todavía la integración ROS 2 con el autopiloto PX4.
+Apply the robotics simulation and sensor integration workflow to the X500 drone:
 
-## Organización
-
-El workspace local es `~/Universidad/RAS/ras_ws`.
-
-El repositorio se clona dentro de su carpeta `src` y contiene:
-
-- `junior2_drone_gz/`: paquete ROS 2 de configuración y launch.
-- `docs/`: documentación del proyecto.
-- `evidence/`: resultados de pruebas.
-- `README.md`: entrada a la documentación.
-
-PX4 y el entorno virtual permanecen fuera del workspace:
-`~/Universidad/RAS/PX4-Autopilot` y `~/Universidad/RAS/px4_venv`.
-
-## Clonar en otro computador
-
-Después de instalar las dependencias y obtener acceso al repositorio:
-
-```bash
-mkdir -p ~/Universidad/RAS/ras_ws/src
-cd ~/Universidad/RAS/ras_ws/src
-git clone https://github.com/Isa21087/junior2-drone-autonomy.git
+```
+Robot description → TF/RViz → Gazebo → Sensors → Bridge → ROS 2
 ```
 
-## Compilar
+The autonomous mission was planned for later stages of the project.
 
-En una terminal nueva:
+## ✅ Previously Verified Progress
 
-```bash
-source /opt/ros/jazzy/setup.zsh
-cd ~/Universidad/RAS/ras_ws
-colcon build --symlink-install --packages-select junior2_drone_gz
-source install/setup.zsh
+- PX4 SITL launches the X500 drone in Gazebo.
+- LiDAR, camera and IMU sensors publish data.
+- ROS 2 receives sensor information through configured bridges.
+- Reusable YAML configurations and ROS 2 launch files were implemented.
+
+### Recorded Sensor Measurements
+
+| Sensor | Observed frequency |
+| --- | --- |
+| Camera | Approximately 18.6 Hz |
+| IMU | Approximately 233.8 Hz |
+| LiDAR | Approximately 30.3 Hz |
+
+The recorded camera resolution was 1280 × 960 pixels.
+
+Tests used two separate X500 variants. A custom combined model was not completed.
+
+## 📡 ROS 2 Topics
+
+- `/scan`
+- `/camera/image_raw`
+- `/camera/camera_info`
+- `/imu`
+
+## 📋 Pending Work
+
+- Custom URDF/Xacro description.
+- TF and RViz configuration.
+- Saved Gazebo world.
+- Unified launch configuration.
+- Combined drone model.
+- Validation of ROS 2 integration with the PX4 autopilot.
+- Autonomous mission implementation.
+
+Sensor communication through `ros_gz_bridge` does not establish that autopilot integration or autonomous flight has been completed.
+
+## 🛠️ Technologies
+
+- ROS 2 Jazzy
+- PX4 SITL
+- Gazebo Harmonic
+- ros_gz_bridge
+- Python launch files
+- YAML
+- CMake
+- colcon
+
+## 📂 Repository Structure
+
+```
+junior2-drone-autonomy/
+├── docs/
+├── evidence/
+├── junior2_drone_gz/
+│   ├── config/
+│   ├── launch/
+│   ├── CMakeLists.txt
+│   └── package.xml
+├── README.md
+└── README.es.md
 ```
 
-## Documentación en orden de lectura
+## 📖 Documentation
 
-1. [Instalación y guía de incorporación](docs/01_instalacion_y_guia_felipe.md)
-2. [Ejecución de los bridges](docs/02_ejecucion_bridges.md)
-3. [Registro histórico de pruebas](docs/03_registro_de_pruebas.md)
-4. [Plan de trabajo compartido](docs/04_plan_de_trabajo.md)
-5. [Decisiones y pendientes](docs/05_decisiones_y_pendientes.md)
+The original project documentation is available in Spanish:
 
-La numeración indica orden de lectura. Las fechas del registro indican
-cuándo se realizaron las pruebas.
+1. [Installation and onboarding guide](docs/01_instalacion_y_guia_felipe.md)
+2. [Bridge execution](docs/02_ejecucion_bridges.md)
+3. [Historical test records](docs/03_registro_de_pruebas.md)
+4. [Shared work plan](docs/04_plan_de_trabajo.md)
+5. [Decisions and pending tasks](docs/05_decisiones_y_pendientes.md)
 
-## Método del equipo
+See the installation guide for environment setup and project-specific dependencies.
 
-Trabajamos por pilares compartidos. Cada tarea tiene una persona que
-implementa y otra que reproduce y revisa. Los roles se intercambian
-para que ambos comprendan cada componente.
+## 🤝 Collaboration
 
-Una capacidad se considera terminada cuando está guardada,
-documentada, probada y ambos integrantes pueden explicarla.
+The team worked through shared technical areas. Each task involved implementation, reproduction and review, with responsibilities exchanged between members.
+
+---
+
+Development paused — IEEE Robotics and Automation Society.
